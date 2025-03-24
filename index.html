@@ -1,0 +1,187 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Aneesh Muppidi - Statement of Purpose</title>
+    <meta name="author" content="Aneesh Muppidi">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        /* Modern minimalist academic style */
+        :root {
+            --highlight-blue: rgba(208, 231, 255, 0.9);
+            --highlight-red: rgba(255, 208, 208, 0.9);
+            --highlight-green: rgba(208, 255, 208, 0.9);
+            --text-primary: #2c3e50;
+            --text-secondary: #555;
+            --link-color: #2980b9;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.75;
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 60px 24px;
+            color: var(--text-primary);
+            background-color: #fff;
+            font-size: 15px;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .header {
+            text-align: left;
+            margin-bottom: 48px;
+            font-size: 0.9em;
+            color: var(--text-secondary);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+        
+        .header span {
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .title {
+            margin-bottom: 48px;
+            font-size: 1.1em;
+            letter-spacing: -0.01em;
+        }
+        
+        a {
+            color: var(--link-color);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s ease;
+        }
+        
+        a:hover {
+            border-bottom-color: var(--link-color);
+        }
+        
+        .highlight-blue {
+            background-color: var(--highlight-blue);
+            padding: 0.1em 0.4em;
+            border-radius: 3px;
+        }
+        
+        .highlight-red {
+            background-color: var(--highlight-red);
+            padding: 0.1em 0.4em;
+            border-radius: 3px;
+        }
+        
+        .highlight-green {
+            background-color: var(--highlight-green);
+            padding: 0.1em 0.4em;
+            border-radius: 3px;
+        }
+        
+        .subsection {
+            font-weight: 500;
+            font-size: 1.1em;
+            margin-top: 40px;
+            margin-bottom: 24px;
+            letter-spacing: -0.01em;
+        }
+        
+        p {
+            margin: 0 0 24px 0;
+        }
+        
+        strong {
+            font-weight: 500;
+        }
+        
+        em {
+            font-style: italic;
+        }
+
+        /* Responsive design */
+        @media (max-width: 600px) {
+            body {
+                padding: 32px 20px;
+                font-size: 14px;
+            }
+            
+            .header {
+                display: grid;
+                gap: 8px;
+            }
+
+            .header .separator {
+                display: none;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                max-width: none;
+                padding: 40px;
+            }
+            
+            a {
+                color: var(--text-primary);
+                border-bottom: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <span><strong>Aneesh Muppidi</strong></span>
+        <span class="separator">·</span>
+        <span><a href="https://aneeshers.github.io">aneeshers.github.io</a></span>
+        <span class="separator">·</span>
+        <span><a href="mailto:aneeshmuppidi@college.harvard.edu">aneeshmuppidi@college.harvard.edu</a></span>
+    </div>
+
+    <div class="title">
+        <strong>Statement of Purpose</strong><br>
+    </div>
+
+    <p><em>How can agents learn in unknown worlds?</em> As a computer science and neuroscience major, I'm fascinated by how humans adapt rapidly to unfamiliar settings. Human decision-making and learning is what drew me to deep reinforcement learning (RL).</p>
+
+<p>My undergraduate research has focused on how agents, like humans, can rapidly learn in the unknown. This work includes three completed projects—one resulting in a first-author paper at <em>NeurIPS 2024</em>—and an ongoing effort. My interests lie in <span class="highlight-blue"><strong>online optimization for RL</strong></span>, <span class="highlight-red"><strong>generative world models</strong></span>, and <span class="highlight-green"><strong>language-action models</strong></span>. Below are core questions I've asked within these areas for lifelong RL, multi-agent RL, and Q-learning:</p>
+
+<p><strong><span class="highlight-blue">Q1)</span> Can learned policies adapt to unknown tasks in new environments?</strong> While modifying a problem set in my reinforcement learning class, I began questioning a standard practice: resetting network weights before training a policy on a new task. <em>What would happen if I trained policies sequentially without resets?</em> I was surprised to observe degraded learning capacity over time when adapting to new tasks. I learned this phenomenon was called loss of plasticity, which inspired my research at the <a href="https://computationalrobotics.seas.harvard.edu">Harvard Computational Robotics Lab</a> with Professor <a href="https://hankyang.seas.harvard.edu">Hank Yang</a>.</p>
+<p>From RL literature, I learned that regularizing a policy to its initialization can reduce plasticity loss, but we don't know <em>when</em> or <em>how much</em> to regularize, especially in lifelong settings. My project's key insight: lifelong RL without task boundaries closely resembles <strong>online convex optimization</strong>, where loss functions shift arbitrarily. Drawing inspiration from <strong>parameter-free online learning</strong>, where iterative updates are adaptively regularized to a "reference point," I reframed lifelong RL as an online optimization problem. In this framework, the "base" optimizer (e.g., Adam or SGD) updates the policy, the reference point corresponds to the policy's initialization, and a theoretical meta-tuner from online learning literature adaptively scales the base optimizer's updates to regularize the policy towards this reference point.</p>
+
+    <p>This led to <a href="https://computationalrobotics.seas.harvard.edu/TRAC/"><strong>FastTRAC</strong></a>(<em>NeurIPS 2024; Spotlight at RSS and RLC 2024 Workshops</em>), a parameter-free optimizer that <strong>mitigates plasticity loss</strong>, <strong>accelerates forward transfer</strong>, and <strong>avoids policy collapse</strong>. At its core, <strong><a href="https://computationalrobotics.seas.harvard.edu/TRAC/">FastTRAC</a></strong> excels at optimizing objectives closely related in task space. This naturally left me with an unanswered question: <em>Can parameter-free optimization extend to rapid Sim2Real transfer? Or real-world on-the-flys adaptation?</em></p>
+
+    <p>I further addressed loss of plasticity with Professor <a href="https://fietelab.mit.edu">Ila Fiete</a> at MIT, hypothesizing that sequential tasks degrade policy plasticity compared to mixed-task batch data. Co-leading a project, I developed a <strong><a href="https://aneeshers.github.io/PermutationInvariantLearning/">particle filter optimizer</a></strong> inspired by <strong>Bayesian model averaging</strong> and demonstrated its theoretical and empirical performance invariance to sequential task orderings during training. This optimizer significantly <strong>improved policy plasticity</strong> and has been submitted to <em>ICLR 2025</em>.</p>
+
+    <p><strong><span class="highlight-red">Q2)</span> Can we learn with unknown agents?</strong> In most multi-agent RL (MARL) algorithms, agent representations and policies are explicitly provided to all agents. But what happens when that assumption is removed? I wondered: <em>Could agents discover one another through vision alone?</em></p>
+
+    <p>My first attempt at this question, as a final project in <a href="https://pulkitag.github.io/6.8200/">Professor Pulkit Agrawal's class at MIT</a>, failed. But I couldn't let it go. With support from Professor <a href="https://gershmanlab.com/people/sam.html">Samuel Gershman</a>, my <strong>senior thesis</strong> proposal was selected to be funded by <a href="https://kempnerinstitute.harvard.edu">Harvard's Kempner Institute</a>.</p>
+<p>Over nine months, I developed a generative agent model that processes pixel observations from multi-agent RL games and predicts future frames. My key insight was to learn an <strong>object-centric inverse action dynamics model</strong> using a conditional variational autoencoder (CVAE). The CVAE's prior implicitly learned a policy for each object in the scene, enabling the model to decompose agents' goals, rewards, and policies directly from visual input. Through <strong>linear probing</strong>, I showed that the model generalized to unseen agents and game settings, capturing agent-centric properties without supervision. Most importantly, I showed this model <strong>accelerates IPPO's convergence to a collaborative policy in MARL games</strong>, where standard IPPO policies fail. This work earned a <em>Harvard Kempner Institute Poster Award</em> and is in preparation for <em>ICML 2025</em>.</p>
+
+<p>The project also left me with deeper questions: <em>Could we scale this generative model beyond 2D games to the real world, learning to predict agent dynamics directly from real-world observations?</em></p>
+
+    <p><strong><span class="highlight-green">Q3)</span> Do we always have to start from scratch?</strong> While studying TD learning and tabular Q-learning in my classes, I found it frustrating that they start <em>tabula rasa</em>—Q-updates felt like a dog chasing its tail. I wondered: <em>Can we initialize the target Q-values with something better than random?</em> My idea was simple: use <strong><a href="https://aneeshers.github.io/LLMQPriors/">LLMs as zero-shot value approximators</a></strong> to warm-start the target Q-table or network, distilling LLM priors into Q-learning.</p>
+
+    <p>In collaboration with Professors Ila Fiete and Samuel Gershman, I prompt-engineered LLaMA-70b by providing text representations of states and the Bellman update equation, framing it as a Q-network agent tasked with predicting value estimates. The LLM-generated value table significantly <strong>accelerated tabular Q-learning convergence</strong>. Additionally, I demonstrated <strong>rapid Deep Q-learning convergence</strong> by warm-starting with LLM-estimated target Q-values for the TD update.</p>
+
+    <p>Moving forward, I wonder: <em>How can we leverage foundation model priors to make Q-learning more sample-efficient for continuous, real-world tasks like robotic manipulation?</em></p>
+
+    <div class="subsection">Future Plans</div>
+
+    <p>This past year, I've focused on how agents learn in <em>unknown</em> worlds. But every project has left me asking: how do we scale these ideas so agents can learn in the <em>real</em> world—especially in robotics?</p>
+
+    <p>During my PhD, I'm eager to work on robot learning and generalizable real-world policies. I'm particularly interested in improving <strong>long-horizon planning</strong> for robotics by building on three unanswered questions from my previous work:</p>
+    
+    <p><span class="highlight-blue"><strong>1)</strong></span> Can we pretrain <strong>vision-language-action</strong> (VLA) models with simulation rollouts from RL agents and use <strong>parameter-free optimization</strong> for online adaptation with minimal data?</p>
+    
+    <p><span class="highlight-red"><strong>2)</strong></span> Can we train <strong>generative world models</strong> from multimodal data—like internet videos, audio, and tactile streams—and enable <strong>multi-abstraction hierarchical planning</strong> in these <strong>interactive simulators</strong>?</p>
+    
+    <p><span class="highlight-green"><strong>3)</strong></span> Can we bootstrap real-world RL for robotics using VLAs to guide <strong>efficient exploration</strong> in hard tasks, like precise dexterous manipulation?</p>
+
+    <p>Moreover, I believe enabling real-world robot learning means drawing inspiration from human cognition. I want to explore like <strong>chain-of-thought reasoning</strong>, <strong>process reward models</strong>, and <strong>test-time compute</strong> strategies to help VLAs decompose long-horizon problems into manageable subproblems. I'm also excited to study <strong>few-shot function learning</strong>—not just for robotics but for abstract domains like ARC-AGI.</p>
+
+    <p>By working on VLAs, generative world simulators, real-world RL, and few-show function learning, <em>my goal is clear: teach robots to adapt and learn in the real world as quickly as possible.</em></p>
+
+</body>
+</html>
