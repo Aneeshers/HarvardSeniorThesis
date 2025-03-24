@@ -1,187 +1,196 @@
-<!DOCTYPE HTML>
-<html lang="en">
+<!DOCTYPE html>
+<html>
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <title>Aneesh Muppidi - Statement of Purpose</title>
-    <meta name="author" content="Aneesh Muppidi">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrapping Temporal-Difference Learning with LLM Priors</title>
     <style>
-        /* Modern minimalist academic style */
-        :root {
-            --highlight-blue: rgba(208, 231, 255, 0.9);
-            --highlight-red: rgba(255, 208, 208, 0.9);
-            --highlight-green: rgba(208, 255, 208, 0.9);
-            --text-primary: #2c3e50;
-            --text-secondary: #555;
-            --link-color: #2980b9;
-        }
-
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            line-height: 1.75;
-            max-width: 680px;
+            font-family: "Avenir Book", "HelveticaNeue-Light", "Helvetica Neue Light", "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif;
+            font-weight: 300;
+            line-height: 1.6;
+            max-width: 800px;
             margin: 0 auto;
-            padding: 60px 24px;
-            color: var(--text-primary);
-            background-color: #fff;
-            font-size: 15px;
-            -webkit-font-smoothing: antialiased;
+            padding: 2rem;
+            color: #333;
         }
-        
-        .header {
-            text-align: left;
-            margin-bottom: 48px;
-            font-size: 0.9em;
-            color: var(--text-secondary);
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            align-items: center;
+        h1, h2, h3 { 
+            color: #222;
+            font-weight: 300;
         }
-        
-        .header span {
-            display: inline-flex;
-            align-items: center;
-        }
-
-        .title {
-            margin-bottom: 48px;
-            font-size: 1.1em;
-            letter-spacing: -0.01em;
-        }
-        
-        a {
-            color: var(--link-color);
-            text-decoration: none;
-            border-bottom: 1px solid transparent;
-            transition: border-color 0.2s ease;
-        }
-        
-        a:hover {
-            border-bottom-color: var(--link-color);
-        }
-        
         .highlight-blue {
-            background-color: var(--highlight-blue);
-            padding: 0.1em 0.4em;
-            border-radius: 3px;
+            background-color: #f5f8ff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 4px solid #e6eeff;
         }
-        
-        .highlight-red {
-            background-color: var(--highlight-red);
-            padding: 0.1em 0.4em;
-            border-radius: 3px;
+        .highlight-rose {
+            background-color: #fff5f5;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 4px solid #ffe6e6;
         }
-        
-        .highlight-green {
-            background-color: var(--highlight-green);
-            padding: 0.1em 0.4em;
-            border-radius: 3px;
+        .prompt-block {
+            background: linear-gradient(to right, #f5f8ff, #fff5f5);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
         }
-        
-        .subsection {
-            font-weight: 500;
-            font-size: 1.1em;
-            margin-top: 40px;
-            margin-bottom: 24px;
-            letter-spacing: -0.01em;
+        .equation {
+            text-align: center;
+            margin: 1.5rem 0;
+            font-size: 1.2em;
+            padding: 1rem;
+            color: #444;
         }
-        
-        p {
-            margin: 0 0 24px 0;
+        .reference {
+            color: #1367a7;
+            text-decoration: none;
         }
-        
-        strong {
-            font-weight: 500;
+        .reference:hover {
+            color: #208799;
         }
-        
-        em {
-            font-style: italic;
+        .author-info {
+            color: #666;
+            margin-bottom: 2rem;
         }
-
-        /* Responsive design */
-        @media (max-width: 600px) {
-            body {
-                padding: 32px 20px;
-                font-size: 14px;
-            }
-            
-            .header {
-                display: grid;
-                gap: 8px;
-            }
-
-            .header .separator {
-                display: none;
-            }
+        .references {
+            margin-top: 2rem;
+            border-top: 1px solid #eee;
+            padding-top: 2rem;
         }
-
-        /* Print styles */
-        @media print {
-            body {
-                max-width: none;
-                padding: 40px;
-            }
-            
-            a {
-                color: var(--text-primary);
-                border-bottom: none;
-            }
+        .references p {
+            margin-bottom: 0.8em;
+            padding-left: 2em;
+            text-indent: -2em;
+        }
+        img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+            margin: 1.5rem 0;
         }
     </style>
 </head>
 <body>
-    <div class="header">
-        <span><strong>Aneesh Muppidi</strong></span>
-        <span class="separator">·</span>
-        <span><a href="https://aneeshers.github.io">aneeshers.github.io</a></span>
-        <span class="separator">·</span>
-        <span><a href="mailto:aneeshmuppidi@college.harvard.edu">aneeshmuppidi@college.harvard.edu</a></span>
+    <h1><strong>Blog 0: </strong>LLMs as Value-Function Approximators<strong>&nbsp;</strong></h1>
+    <div class="author-info">
+        <p>By <a href="https://aneeshers.github.io">Aneesh Muppidi</a><br>
+December 2024</p>
     </div>
 
-    <div class="title">
-        <strong>Statement of Purpose</strong><br>
+    <h2><strong>Q-learning and Dogs</strong></h2>
+    <div class="highlight-blue">
+      <p>In my reinforcement learning projects—<a href="https://computationalrobotics.seas.harvard.edu/TRAC/">optimization for lifelong RL</a> <a href="https://arxiv.org/abs/2405.16642" class="reference">[1]</a>, <a href="https://aneeshers.github.io/PermutationInvariantLearning/">policy particle filters</a>, and generative agent models—I often found myself circling back to the fundamentals: <strong>temporal-difference (TD) learning</strong> <a href="https://arxiv.org/abs/2304.00803" class="reference">[2]</a>, <a href="http://incompleteideas.net/book/the-book-2nd.html" class="reference">[3]</a>. While elegant in theory, Q-learning often surprises me, as it starts tabula rasa—and it often feels like, to me at least, that Q-updates are like a dog chasing its own tail.</p>
+
+        <p>This realization has motivated me to ask: <strong>why not initialize the Q-values with something better than random? Specifically, can we use large language models (LLMs) as zero-shot value approximators to warm-start the Q-table or network?</strong></p>
+</div>
+
+    <h2><strong>LLMs as Function Approximators in RL</strong></h2>
+    <div class="highlight-blue">
+      <p>LLMs for decision-making tasks is nothing new. Examples include <a href="https://arxiv.org/abs/2305.16291" class="reference">VOYAGER</a> <a href="https://arxiv.org/abs/2305.16291" class="reference">[4]</a>, an LLM-driven lifelong learning agent in Minecraft. Similarly, <a href="https://arxiv.org/abs/2310.17722" class="reference">LLaRP</a> <a href="https://arxiv.org/abs/2310.17722" class="reference">[5]</a> finetunes LLMs with actor and critic heads for embodied visual tasks. In-context learning for policy iteration has also been explored <a href="https://arxiv.org/abs/2210.03821" class="reference">[6]</a>. In robotics, vision-language-action models, such as <a href="https://arxiv.org/abs/2406.09246" class="reference">OpenVLA</a> <a href="https://arxiv.org/abs/2406.09246" class="reference">[7]</a>, finetune LLMs to directly output motor commands. LLMs and VLMs have also been used as reward approximators <a href="https://arxiv.org/abs/2310.12921" class="reference">[8]</a> and reward designers <a href="https://arxiv.org/abs/2303.00001" class="reference">[9]</a>, <a href="https://arxiv.org/abs/2306.08647" class="reference">[10]</a>, <a href="https://arxiv.org/abs/2310.12931" class="reference">[11]</a>.</p>
+
+        <p>Distinct from using LLMs as policy and reward approximators, I want to investigate the use of LLMs <strong>as value function approximators</strong> in Q learning. My idea draws on the idea of distilling LLM priors into Q-learning, where LLMs predict initial value estimates for states based on their encoded world knowledge. Unlike policy-based applications, this approach focuses on bootstrapping TD methods by providing more informative priors to the Q-network or Q-table, trying to tackle the "inefficiency" of tabula rasa learning.</p>
     </div>
 
-    <p><em>How can agents learn in unknown worlds?</em> As a computer science and neuroscience major, I'm fascinated by how humans adapt rapidly to unfamiliar settings. Human decision-making and learning is what drew me to deep reinforcement learning (RL).</p>
+    <h2><strong>Proof of Concept - Simple Grid World</strong></h2>
+    <div class="highlight-blue">
+      <p>I quickly designed a 12x12 grid-world environment to quickly test how different Q-table initializations affect convergence. The agent's goal is to reach the terminal state at (11, 11), incurring a reward of -1 for each non-terminal step.</p>
 
-<p>My undergraduate research has focused on how agents, like humans, can rapidly learn in the unknown. This work includes three completed projects—one resulting in a first-author paper at <em>NeurIPS 2024</em>—and an ongoing effort. My interests lie in <span class="highlight-blue"><strong>online optimization for RL</strong></span>, <span class="highlight-red"><strong>generative world models</strong></span>, and <span class="highlight-green"><strong>language-action models</strong></span>. Below are core questions I've asked within these areas for lifelong RL, multi-agent RL, and Q-learning:</p>
+        <h3><strong>LLMs for Grid-world Value Approximation</strong></h3>
+        <p>To initialize the Q-table with LLM estimates, I instructed GPT-4o to estimate Q-values for state-action pairs. The model was prompt-engineered with descriptions of the environment and the Bellman equation to output structured JSON representations. Below is a partial version of the system prompt:</p>
+    </div>
 
-<p><strong><span class="highlight-blue">Q1)</span> Can learned policies adapt to unknown tasks in new environments?</strong> While modifying a problem set in my reinforcement learning class, I began questioning a standard practice: resetting network weights before training a policy on a new task. <em>What would happen if I trained policies sequentially without resets?</em> I was surprised to observe degraded learning capacity over time when adapting to new tasks. I learned this phenomenon was called loss of plasticity, which inspired my research at the <a href="https://computationalrobotics.seas.harvard.edu">Harvard Computational Robotics Lab</a> with Professor <a href="https://hankyang.seas.harvard.edu">Hank Yang</a>.</p>
-<p>From RL literature, I learned that regularizing a policy to its initialization can reduce plasticity loss, but we don't know <em>when</em> or <em>how much</em> to regularize, especially in lifelong settings. My project's key insight: lifelong RL without task boundaries closely resembles <strong>online convex optimization</strong>, where loss functions shift arbitrarily. Drawing inspiration from <strong>parameter-free online learning</strong>, where iterative updates are adaptively regularized to a "reference point," I reframed lifelong RL as an online optimization problem. In this framework, the "base" optimizer (e.g., Adam or SGD) updates the policy, the reference point corresponds to the policy's initialization, and a theoretical meta-tuner from online learning literature adaptively scales the base optimizer's updates to regularize the policy towards this reference point.</p>
+    <div class="prompt-block">
+        <p><em>You are a helpful assistant who reasons through Q-learning calculations step by step. Guide the user through the solution to estimate Q-values for each action (up, down, left, right) for State (STATE), and then provide the best action. We are working with a 12x12 grid world environment. The agent can move in four directions: up, down, left, or right. The bottom-right corner (state (11, 11)) is the terminal state, and all other states give a reward of -1 for each step. The discount factor (γ) is {gamma}.</em></p>
+        
+        <p>For each action (up, down, left, right), compute the Q-value by considering the immediate reward and the discounted value of the next state, based on the formula:</p>
+        
+        <div class="equation">
+            Q(s, a) = r(s, a) + γ max<sub>a'</sub> Q(s', a')
+        </div>
+        
+        <p><em>(This is a summary of the full prompt, which includes additional details about the task setup and response structure.)</em></p>
+    </div>
 
-    <p>This led to <a href="https://computationalrobotics.seas.harvard.edu/TRAC/"><strong>FastTRAC</strong></a>(<em>NeurIPS 2024; Spotlight at RSS and RLC 2024 Workshops</em>), a parameter-free optimizer that <strong>mitigates plasticity loss</strong>, <strong>accelerates forward transfer</strong>, and <strong>avoids policy collapse</strong>. At its core, <strong><a href="https://computationalrobotics.seas.harvard.edu/TRAC/">FastTRAC</a></strong> excels at optimizing objectives closely related in task space. This naturally left me with an unanswered question: <em>Can parameter-free optimization extend to rapid Sim2Real transfer? Or real-world on-the-flys adaptation?</em></p>
+    <div class="highlight-blue">
+        <p>Using the LLM-estimated Q-values for initialization significantly accelerated convergence in tabular Q-learning (LLaMA-70b gets similar results).</p>
+    </div>
 
-    <p>I further addressed loss of plasticity with Professor <a href="https://fietelab.mit.edu">Ila Fiete</a> at MIT, hypothesizing that sequential tasks degrade policy plasticity compared to mixed-task batch data. Co-leading a project, I developed a <strong><a href="https://aneeshers.github.io/PermutationInvariantLearning/">particle filter optimizer</a></strong> inspired by <strong>Bayesian model averaging</strong> and demonstrated its theoretical and empirical performance invariance to sequential task orderings during training. This optimizer significantly <strong>improved policy plasticity</strong> and has been submitted to <em>ICLR 2025</em>.</p>
+    <img src="assets/bootstrapping.png" alt="Comparison of value initialization methods in grid world" />
+    <p><em>Comparison of value initialization methods in a 12x12 grid world: GPT-4o generates suboptimal Q-values (middle) compared to true value iteration (left). Tabular Q-learning with GPT-4o-initialized Q-table significantly accelerates convergence over random initialization across 30 runs (right).</em></p>
 
-    <p><strong><span class="highlight-red">Q2)</span> Can we learn with unknown agents?</strong> In most multi-agent RL (MARL) algorithms, agent representations and policies are explicitly provided to all agents. But what happens when that assumption is removed? I wondered: <em>Could agents discover one another through vision alone?</em></p>
+    <div class="highlight-blue">
+        <p>While these results are promising, they raise questions about scalability. <strong>How can this approach be extended to high-dimensional RL tasks/games like Crafter and be integrated with Deep Q-learning methods?</strong></p>
+    </div>
 
-    <p>My first attempt at this question, as a final project in <a href="https://pulkitag.github.io/6.8200/">Professor Pulkit Agrawal's class at MIT</a>, failed. But I couldn't let it go. With support from Professor <a href="https://gershmanlab.com/people/sam.html">Samuel Gershman</a>, my <strong>senior thesis</strong> proposal was selected to be funded by <a href="https://kempnerinstitute.harvard.edu">Harvard's Kempner Institute</a>.</p>
-<p>Over nine months, I developed a generative agent model that processes pixel observations from multi-agent RL games and predicts future frames. My key insight was to learn an <strong>object-centric inverse action dynamics model</strong> using a conditional variational autoencoder (CVAE). The CVAE's prior implicitly learned a policy for each object in the scene, enabling the model to decompose agents' goals, rewards, and policies directly from visual input. Through <strong>linear probing</strong>, I showed that the model generalized to unseen agents and game settings, capturing agent-centric properties without supervision. Most importantly, I showed this model <strong>accelerates IPPO's convergence to a collaborative policy in MARL games</strong>, where standard IPPO policies fail. This work earned a <em>Harvard Kempner Institute Poster Award</em> and is in preparation for <em>ICML 2025</em>.</p>
+    <h2><strong>Scaling LLM Value Approximation for High-Dimensional Problems</strong></h2>
+    <div class="highlight-blue">
+      <p>To explore the scalability of large model value approximation, we propose extending this framework to high-dimensional tasks such as Crafter <a href="https://arxiv.org/abs/2109.06780" class="reference">[12]</a>, a procedurally-generated survival environment where an agent interacts with the world through discrete text actions (e.g., "chop wood" or "craft tools"). Crafter is challenging due to its vast state space, sparse rewards, and the necessity for long-horizon planning.</p>
+    </div>
 
-<p>The project also left me with deeper questions: <em>Could we scale this generative model beyond 2D games to the real world, learning to predict agent dynamics directly from real-world observations?</em></p>
+    <h3><strong>Challenges</strong></h3>
+    <div class="highlight-rose">
+        <ol>
+            <li><strong>Inference Budget:</strong> Querying LLMs at scale is computationally (and sometimes financially) expensive, with each inference call taking seconds. This makes frequent online queries infeasible for online RL. Instead, we need to rely on efficient caching strategies to pre-compute and store value estimates for explored states rather than compute it on-the-fly.</li>
+            
+            <li><strong>Large State Space:</strong> In high-dimensional environments like Crafter, the number of unique states is vast, often running into millions. Storing value estimates for all possible states is impractical. Thus, we must prioritize which states to cache and develop mechanisms to generalize cached values to uncached states.</li>
+            
+            <li><strong>State Representation:</strong> LLMs excel at leveraging semantic inductive biases in text-based representations for reasoning but struggle to do the same with raw image-based observations <a href="https://arxiv.org/abs/2403.04732" class="reference">[13]</a>, such as the ones in Crafter.</li>
+            
+            <li><strong>Value Prediction:</strong> While the Bellman equation guided value prediction in grid-world experiments, adapting this approach to more complex environments requires additional context. For instance, Crafter's text-based actions (e.g., "chop wood") naturally align with LLM priors, but achieving precise value estimates for high-dimensional states remains a challenge.</li>
+        </ol>
+    </div>
 
-    <p><strong><span class="highlight-green">Q3)</span> Do we always have to start from scratch?</strong> While studying TD learning and tabular Q-learning in my classes, I found it frustrating that they start <em>tabula rasa</em>—Q-updates felt like a dog chasing its tail. I wondered: <em>Can we initialize the target Q-values with something better than random?</em> My idea was simple: use <strong><a href="https://aneeshers.github.io/LLMQPriors/">LLMs as zero-shot value approximators</a></strong> to warm-start the target Q-table or network, distilling LLM priors into Q-learning.</p>
+    <h3><strong>Proposed Solutions</strong></h3>
+    <div class="highlight-blue">
+        <ol>
+            <li><strong>Efficient State Caching:</strong> We can cache value estimates at strategic intervals during exploration, guided by state visitation frequency or curiosity-driven mechanisms <a href="https://arxiv.org/abs/2302.06692" class="reference">[14]</a>, <a href="http://arxiv.org/abs/1705.05363" class="reference">[15]</a>. This ensures that cached states are representative of the agent's experience. Additionally, we can draw on methods for guided state selection from the literature on offline RL <a href="https://arxiv.org/abs/2111.14629" class="reference">[16]</a> to optimize caching strategies.</li>
+            
+            <li><strong>Generalizing to Uncached States:</strong> To assign values to uncached states, we can develop similarity-based value transfer functions. Specifically, the value of an uncached state is determined based on its similarity to cached states. A naive approach might involve computing similarity between states using pixel distances or CLIP embeddings. However, pixel-similar states can have drastically different values (e.g., in Pong, the paddle's position can mean the difference between scoring and missing).
+            <p>To address this, we adapt techniques like Generalized Similarity Functions (GSFs) <a href="https://arxiv.org/abs/2111.14629" class="reference">[16]</a> or Object-Centric Generalized Value Functions (GVFs) <a href="https://arxiv.org/abs/2304.13892" class="reference">[17]</a>, which compute similarities grounded in expected future trajectories or object-centric features.</p>
+            </li>
+            
+            <li><strong>Textual State Representation:</strong> Crafter's image-based observations pose a unique challenge for LLM integration, which thrives on text-based representations <a href="https://arxiv.org/abs/2304.02868" class="reference">[18]</a>. Converting image states into text using methods like CLIPCaption <a href="https://arxiv.org/abs/2111.09734" class="reference">[19]</a> or GIT <a href="https://arxiv.org/abs/2205.14100" class="reference">[20]</a> can help exploit the LLM's semantic biases. For instance, an image of a tree could be captioned as "a tree with wood resources," providing richer context for value estimation than raw pixel data.</li>
+            
+            <li><strong>Goal-Conditioned Value Approximation:</strong> To address precise value estimates, we build on the findings of <a href="https://arxiv.org/abs/2411.04549" class="reference">[21]</a>, who demonstrate that LLMs excel at in-context value prediction when goals are described in rich detail and value examples are provided in-context.</li>
+        </ol>
+    </div>
 
-    <p>In collaboration with Professors Ila Fiete and Samuel Gershman, I prompt-engineered LLaMA-70b by providing text representations of states and the Bellman update equation, framing it as a Q-network agent tasked with predicting value estimates. The LLM-generated value table significantly <strong>accelerated tabular Q-learning convergence</strong>. Additionally, I demonstrated <strong>rapid Deep Q-learning convergence</strong> by warm-starting with LLM-estimated target Q-values for the TD update.</p>
+    <h3><strong>Incorporating Cached Value Estimates</strong></h3>
+    <div class="highlight-blue">
+      <p>While directly initializing a Q-network with value estimates from LLMs or cached states may not be feasible, we can incorporate these estimates into the training process through TD updates. Specifically, during the initial stages of training, we can compute the TD error in a DQN by replacing the target Q-network's estimates with the cached value estimates for N steps. This guides the Q-network toward a more informed initialization. After this warm up period, we switch back to using the target Q-network for TD error computation, allowing the model to refine its values based on learned dynamics.</p>
+    </div>
 
-    <p>Moving forward, I wonder: <em>How can we leverage foundation model priors to make Q-learning more sample-efficient for continuous, real-world tasks like robotic manipulation?</em></p>
+    <h3><strong>Analysis</strong></h3>
+    <div class="highlight-rose">
+      <p><strong>Impact on Policy Convergence:</strong> We will evaluate whether LLM Q value initialization and similarity-based caching improve convergence speed in deep Q-learning methods, including DQN and Double DQN, on Crafter and other high-dimensional RL games.</p>
 
-    <div class="subsection">Future Plans</div>
+        <p><strong>Value Predictions:</strong> We will analyze LLM-based value predictions: are predictions more accurate near goal states or initial states? Are overall predictions optimistic or pessimistic? How consistent are value predictions across structurally similar states?</p>
+    </div>
 
-    <p>This past year, I've focused on how agents learn in <em>unknown</em> worlds. But every project has left me asking: how do we scale these ideas so agents can learn in the <em>real</em> world—especially in robotics?</p>
-
-    <p>During my PhD, I'm eager to work on robot learning and generalizable real-world policies. I'm particularly interested in improving <strong>long-horizon planning</strong> for robotics by building on three unanswered questions from my previous work:</p>
-    
-    <p><span class="highlight-blue"><strong>1)</strong></span> Can we pretrain <strong>vision-language-action</strong> (VLA) models with simulation rollouts from RL agents and use <strong>parameter-free optimization</strong> for online adaptation with minimal data?</p>
-    
-    <p><span class="highlight-red"><strong>2)</strong></span> Can we train <strong>generative world models</strong> from multimodal data—like internet videos, audio, and tactile streams—and enable <strong>multi-abstraction hierarchical planning</strong> in these <strong>interactive simulators</strong>?</p>
-    
-    <p><span class="highlight-green"><strong>3)</strong></span> Can we bootstrap real-world RL for robotics using VLAs to guide <strong>efficient exploration</strong> in hard tasks, like precise dexterous manipulation?</p>
-
-    <p>Moreover, I believe enabling real-world robot learning means drawing inspiration from human cognition. I want to explore like <strong>chain-of-thought reasoning</strong>, <strong>process reward models</strong>, and <strong>test-time compute</strong> strategies to help VLAs decompose long-horizon problems into manageable subproblems. I'm also excited to study <strong>few-shot function learning</strong>—not just for robotics but for abstract domains like ARC-AGI.</p>
-
-    <p>By working on VLAs, generative world simulators, real-world RL, and few-show function learning, <em>my goal is clear: teach robots to adapt and learn in the real world as quickly as possible.</em></p>
-
-</body>
-</html>
+<div class="references">
+    <h2>References</h2>
+    <p>[1] Muppidi, A., Zhang, Z., & Yang, H. (2024). Fast TRAC: A Parameter-Free Optimizer for Lifelong Reinforcement Learning.</p>
+    <p>[2] Vidyasagar, M. (2023). A Tutorial Introduction to Reinforcement Learning.</p>
+    <p>[3] Sutton, R. S., & Barto, A. G. (1998). Reinforcement Learning: An Introduction. The MIT Press.</p>
+    <p>[4] Wang, G., et al. (2023). Voyager: An Open-Ended Embodied Agent with Large Language Models.</p>
+    <p>[5] Szot, A., et al. (2024). Large Language Models as Generalizable Policies for Embodied Tasks.</p>
+    <p>[6] Brooks, E., Walls, L., Lewis, R. L., & Singh, S. (2023). Large Language Models can Implement Policy Iteration.</p>
+    <p>[7] Kim, M. J., et al. (2024). OpenVLA: An Open-Source Vision-Language-Action Model.</p>
+    <p>[8] Rocamonde, J., Montesinos, V., Nava, E., Perez, E., & Lindner, D. (2024). Vision-Language Models are Zero-Shot Reward Models for Reinforcement Learning.</p>
+    <p>[9] Kwon, M., Xie, S. M., Bullard, K., & Sadigh, D. (2023). Reward Design with Language Models.</p>
+    <p>[10] Yu, W., et al. (2023). Language to Rewards for Robotic Skill Synthesis.</p>
+    <p>[11] Ma, Y. J., et al. (2024). Eureka: Human-Level Reward Design via Coding Large Language Models.</p>
+    <p>[12] Hafner, D. (2022). Benchmarking the Spectrum of Agent Capabilities.</p>
+    <p>[13] Zhang, Y., et al. (2024). How Far Are We from Intelligent Visual Deductive Reasoning?</p>
+    <p>[14] Du, Y., et al. (2023). Guiding Pretraining in Reinforcement Learning with Large Language Models.</p>
+    <p>[15] Pathak, D., Agrawal, P., Efros, A. A., & Darrell, T. (2017). Curiosity-driven Exploration by Self-supervised Prediction.</p>
+    <p>[16] Mazoure, B., Kostrikov, I., Nachum, O., & Tompson, J. (2021). Improving Zero-shot Generalization in Offline Reinforcement Learning using Generalized Similarity Functions.</p>
+    <p>[17] Nath, S., Subbaraj, G. R., Khetarpal, K., & Kahou, S. E. (2023). Discovering Object-Centric Generalized Value Functions from Pixels.</p>
+    <p>[18] Tsai, C. F., Zhou, X., Liu, S. S., Li, J., Yu, M., & Mei, H. (2023). Can Large Language Models Play Text Games Well? Current State-of-the-Art and Open Questions.</p>
+    <p>[19] Mokady, R., Hertz, A., & Bermano, A. H. (2021). ClipCap: CLIP Prefix for Image Captioning.</p>
+    <p>[20] Wang, J., et al. (2022). GIT: A Generative Image-to-text Transformer for Vision and Language.</p>
+    <p>[21] Ma, Y. J., et al. (2024). Vision Language Models are In-Context Value Learners.</p>
+</div>
