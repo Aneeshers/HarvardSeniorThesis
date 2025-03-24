@@ -1,196 +1,341 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Bootstrapping Temporal-Difference Learning with LLM Priors</title>
-    <style>
-        body {
-            font-family: "Avenir Book", "HelveticaNeue-Light", "Helvetica Neue Light", "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif;
-            font-weight: 300;
-            line-height: 1.6;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 2rem;
-            color: #333;
-        }
-        h1, h2, h3 { 
-            color: #222;
-            font-weight: 300;
-        }
-        .highlight-blue {
-            background-color: #f5f8ff;
-            padding: 1.5rem;
-            border-radius: 8px;
-            margin: 1.5rem 0;
-            border-left: 4px solid #e6eeff;
-        }
-        .highlight-rose {
-            background-color: #fff5f5;
-            padding: 1.5rem;
-            border-radius: 8px;
-            margin: 1.5rem 0;
-            border-left: 4px solid #ffe6e6;
-        }
-        .prompt-block {
-            background: linear-gradient(to right, #f5f8ff, #fff5f5);
-            padding: 2rem;
-            border-radius: 12px;
-            margin: 2rem 0;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
-        }
-        .equation {
-            text-align: center;
-            margin: 1.5rem 0;
-            font-size: 1.2em;
-            padding: 1rem;
-            color: #444;
-        }
-        .reference {
-            color: #1367a7;
-            text-decoration: none;
-        }
-        .reference:hover {
-            color: #208799;
-        }
-        .author-info {
-            color: #666;
-            margin-bottom: 2rem;
-        }
-        .references {
-            margin-top: 2rem;
-            border-top: 1px solid #eee;
-            padding-top: 2rem;
-        }
-        .references p {
-            margin-bottom: 0.8em;
-            padding-left: 2em;
-            text-indent: -2em;
-        }
-        img {
-            max-width: 100%;
-            border-radius: 8px;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
-            margin: 1.5rem 0;
-        }
-    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning to See Agents with Deep Variational Inference</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lato:wght@300;400;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome and Academic Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- MathJax for LaTeX rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
-    <h1><strong>Blog 0: </strong>LLMs as Value-Function Approximators<strong>&nbsp;</strong></h1>
-    <div class="author-info">
-        <p>By <a href="https://aneeshers.github.io">Aneesh Muppidi</a><br>
-December 2024</p>
-    </div>
-
-    <h2><strong>Q-learning and Dogs</strong></h2>
-    <div class="highlight-blue">
-      <p>In my reinforcement learning projects—<a href="https://computationalrobotics.seas.harvard.edu/TRAC/">optimization for lifelong RL</a> <a href="https://arxiv.org/abs/2405.16642" class="reference">[1]</a>, <a href="https://aneeshers.github.io/PermutationInvariantLearning/">policy particle filters</a>, and generative agent models—I often found myself circling back to the fundamentals: <strong>temporal-difference (TD) learning</strong> <a href="https://arxiv.org/abs/2304.00803" class="reference">[2]</a>, <a href="http://incompleteideas.net/book/the-book-2nd.html" class="reference">[3]</a>. While elegant in theory, Q-learning often surprises me, as it starts tabula rasa—and it often feels like, to me at least, that Q-updates are like a dog chasing its own tail.</p>
-
-        <p>This realization has motivated me to ask: <strong>why not initialize the Q-values with something better than random? Specifically, can we use large language models (LLMs) as zero-shot value approximators to warm-start the Q-table or network?</strong></p>
-</div>
-
-    <h2><strong>LLMs as Function Approximators in RL</strong></h2>
-    <div class="highlight-blue">
-      <p>LLMs for decision-making tasks is nothing new. Examples include <a href="https://arxiv.org/abs/2305.16291" class="reference">VOYAGER</a> <a href="https://arxiv.org/abs/2305.16291" class="reference">[4]</a>, an LLM-driven lifelong learning agent in Minecraft. Similarly, <a href="https://arxiv.org/abs/2310.17722" class="reference">LLaRP</a> <a href="https://arxiv.org/abs/2310.17722" class="reference">[5]</a> finetunes LLMs with actor and critic heads for embodied visual tasks. In-context learning for policy iteration has also been explored <a href="https://arxiv.org/abs/2210.03821" class="reference">[6]</a>. In robotics, vision-language-action models, such as <a href="https://arxiv.org/abs/2406.09246" class="reference">OpenVLA</a> <a href="https://arxiv.org/abs/2406.09246" class="reference">[7]</a>, finetune LLMs to directly output motor commands. LLMs and VLMs have also been used as reward approximators <a href="https://arxiv.org/abs/2310.12921" class="reference">[8]</a> and reward designers <a href="https://arxiv.org/abs/2303.00001" class="reference">[9]</a>, <a href="https://arxiv.org/abs/2306.08647" class="reference">[10]</a>, <a href="https://arxiv.org/abs/2310.12931" class="reference">[11]</a>.</p>
-
-        <p>Distinct from using LLMs as policy and reward approximators, I want to investigate the use of LLMs <strong>as value function approximators</strong> in Q learning. My idea draws on the idea of distilling LLM priors into Q-learning, where LLMs predict initial value estimates for states based on their encoded world knowledge. Unlike policy-based applications, this approach focuses on bootstrapping TD methods by providing more informative priors to the Q-network or Q-table, trying to tackle the "inefficiency" of tabula rasa learning.</p>
-    </div>
-
-    <h2><strong>Proof of Concept - Simple Grid World</strong></h2>
-    <div class="highlight-blue">
-      <p>I quickly designed a 12x12 grid-world environment to quickly test how different Q-table initializations affect convergence. The agent's goal is to reach the terminal state at (11, 11), incurring a reward of -1 for each non-terminal step.</p>
-
-        <h3><strong>LLMs for Grid-world Value Approximation</strong></h3>
-        <p>To initialize the Q-table with LLM estimates, I instructed GPT-4o to estimate Q-values for state-action pairs. The model was prompt-engineered with descriptions of the environment and the Bellman equation to output structured JSON representations. Below is a partial version of the system prompt:</p>
-    </div>
-
-    <div class="prompt-block">
-        <p><em>You are a helpful assistant who reasons through Q-learning calculations step by step. Guide the user through the solution to estimate Q-values for each action (up, down, left, right) for State (STATE), and then provide the best action. We are working with a 12x12 grid world environment. The agent can move in four directions: up, down, left, or right. The bottom-right corner (state (11, 11)) is the terminal state, and all other states give a reward of -1 for each step. The discount factor (γ) is {gamma}.</em></p>
-        
-        <p>For each action (up, down, left, right), compute the Q-value by considering the immediate reward and the discounted value of the next state, based on the formula:</p>
-        
-        <div class="equation">
-            Q(s, a) = r(s, a) + γ max<sub>a'</sub> Q(s', a')
+    <div class="container">
+        <div class="header">
+            <h1>Learning to See Agents</h1>
+            <div class="subtitle">with Deep Variational Inference</div>
+            
+            <div class="warning-banner">
+                <strong>Notice:</strong> This website is currently under development. Content is being added gradually. Please refer to the PDF of the senior thesis for the complete work.
+            </div>
+			
+			A Harvard Senior Thesis Presented by
+            
+            <div class="authors">
+                <span class="author"><a href="https://aneeshers.github.io">Aneesh Muppidi<sup>1,2</sup></a></span>
+            </div>
+            
+            <div class="advised-by">
+                advised by
+            </div>
+            
+            <div class="authors">
+                <span class="author"><a href="https://cogscikid.com">Wilka Carvalho<sup>1</sup></a></span>
+                <span class="author"><a href="https://gershmanlab.com/people/sam.html">Samuel Gershman<sup>1</sup></a></span>
+            </div>
+            
+            <div class="affiliation">
+                <sup>1</sup>Kempner Institute, Harvard University &nbsp;&nbsp;
+                <sup>2</sup>Harvard College
+            </div>
+            
+            <div class="link-container">
+                <a href="https://arxiv.org/abs/2410.22695" target="_blank" class="link-pill">
+                    <i class="ai ai-arxiv" aria-hidden="true"></i> Paper
+                </a>
+                <a href="#" target="_blank" class="link-pill">
+                    <i class="fas fa-file-pdf" aria-hidden="true"></i> PDF
+                </a>
+                <a href="https://github.com/Aneeshers/PermutationInvariantLearning" target="_blank" class="link-pill">
+                    <i class="fab fa-github" aria-hidden="true"></i> Code
+                </a>
+                <a href="#" target="_blank" class="link-pill">
+                    <i class="fab fa-google" aria-hidden="true"></i> Colab
+                </a>
+            </div>
         </div>
         
-        <p><em>(This is a summary of the full prompt, which includes additional details about the task setup and response structure.)</em></p>
-    </div>
-
-    <div class="highlight-blue">
-        <p>Using the LLM-estimated Q-values for initialization significantly accelerated convergence in tabular Q-learning (LLaMA-70b gets similar results).</p>
-    </div>
-
-    <img src="assets/bootstrapping.png" alt="Comparison of value initialization methods in grid world" />
-    <p><em>Comparison of value initialization methods in a 12x12 grid world: GPT-4o generates suboptimal Q-values (middle) compared to true value iteration (left). Tabular Q-learning with GPT-4o-initialized Q-table significantly accelerates convergence over random initialization across 30 runs (right).</em></p>
-
-    <div class="highlight-blue">
-        <p>While these results are promising, they raise questions about scalability. <strong>How can this approach be extended to high-dimensional RL tasks/games like Crafter and be integrated with Deep Q-learning methods?</strong></p>
-    </div>
-
-    <h2><strong>Scaling LLM Value Approximation for High-Dimensional Problems</strong></h2>
-    <div class="highlight-blue">
-      <p>To explore the scalability of large model value approximation, we propose extending this framework to high-dimensional tasks such as Crafter <a href="https://arxiv.org/abs/2109.06780" class="reference">[12]</a>, a procedurally-generated survival environment where an agent interacts with the world through discrete text actions (e.g., "chop wood" or "craft tools"). Crafter is challenging due to its vast state space, sparse rewards, and the necessity for long-horizon planning.</p>
-    </div>
-
-    <h3><strong>Challenges</strong></h3>
-    <div class="highlight-rose">
-        <ol>
-            <li><strong>Inference Budget:</strong> Querying LLMs at scale is computationally (and sometimes financially) expensive, with each inference call taking seconds. This makes frequent online queries infeasible for online RL. Instead, we need to rely on efficient caching strategies to pre-compute and store value estimates for explored states rather than compute it on-the-fly.</li>
+        <div class="chapter-heading">
+            <span class="chapter-title">Abstract</span>
+        </div>
+        
+        <div class="section">
+            <div class="abstract">
+                <p><em>Unsupervised agent discovery</em> is the ability to identify and model intentional agents from raw perceptual data without explicit supervision. While neurocognitive theories propose different neural mechanisms for agent perception—including mirror neurons and the superior temporal sulcus (STS), we lack computational algorithms that can fully describe agent perception. Existing computational models of agent perception operate on simplified symbolic inputs rather than the raw perceptual data that biological systems process.</p>
+                
+                <p>We introduce a variational objective (<em>$\mathcal{L}_{\text{VAD}}$</em>) that formulates vision-based agent discovery as structured inference over latent actions. Based on $\mathcal{L}_{\text{VAD}}$, we implement a deep conditional slot-based variational autoencoder called <em>VAD (Variational Agent Discovery)</em> model. Our model learns internal agent representations directly from raw pixel-based observations, outperforming baselines on predictive tasks including agent action and goal inference in three video-game settings.</p>
+                
+                <p>VAD's internal representations generalize robustly to novel agents and environmental configurations, demonstrating up to 33% advantage in transfer scenarios. The VAD model exhibits predictive capabilities analogous to those observed in infant cognition studies, correctly predicting that agents will take efficient paths to goals when environmental constraints change. Analysis of learned representations reveals functional decomposition of visual scenes along agent-centric lines, with certain neural features exhibiting human mirror-neuron-like activation patterns across different agents performing the same actions. When incorporated as an auxiliary loss in multi-agent reinforcement learning, our $\mathcal{L}_{\text{VAD}}$ objective improves sample efficiency by 21.8% and final performance by 7.6%.</p>
+            </div>
+        </div>
+        
+        <div class="chapter-heading">
+            <span class="chapter-title">Introduction</span>
+        </div>
+        
+        <div class="section">
+            <h2>What are agents? What constitutes Agent Perception?</h2>
+            <p>Our remarkable capacity to distinguish agents from non-agents based on minimal visual information is a fundamental aspect of human cognition. When we observe a sequence of frames from Heider and Simmel's classic 1944 experiment, consisting of simple geometric shapes—two triangles, a circle, and a rectangular box—most of us intuitively identify the triangles and circle as intentional agents while perceiving the rectangular walls as inanimate objects. This phenomenon demonstrates that our perception of agency does not require biological features like faces or limbs.</p>
             
-            <li><strong>Large State Space:</strong> In high-dimensional environments like Crafter, the number of unique states is vast, often running into millions. Storing value estimates for all possible states is impractical. Thus, we must prioritize which states to cache and develop mechanisms to generalize cached values to uncached states.</li>
+            <div class="image-container">
+                <img src="assets/heider_anim.gif" alt="Heider and Simmel Experiment">
+                <div class="caption"><strong>Figure 1</strong>: A sequence of frames from Heider and Simmel's 1944 experiment showing geometric shapes perceived as agents.</div>
+            </div>
             
-            <li><strong>State Representation:</strong> LLMs excel at leveraging semantic inductive biases in text-based representations for reasoning but struggle to do the same with raw image-based observations <a href="https://arxiv.org/abs/2403.04732" class="reference">[13]</a>, such as the ones in Crafter.</li>
+            <p>When we observe moving entities, our brains analyze motion patterns, identifying signatures of agency. Self-propelled movement, sudden changes in direction, and contingent reactivity to other entities trigger neural processing that leads us to perceive intention beyond mere motion. Agency detection engages  visual processing mechanisms triggered by specific motion cues that violate expected physical dynamics. This perception also allows us to attribute goals to entities based on their movement patterns.</p>
             
-            <li><strong>Value Prediction:</strong> While the Bellman equation guided value prediction in grid-world experiments, adapting this approach to more complex environments requires additional context. For instance, Crafter's text-based actions (e.g., "chop wood") naturally align with LLM priors, but achieving precise value estimates for high-dimensional states remains a challenge.</li>
-        </ol>
+            <p>Despite this foundational role in human cognition, artificial intelligence models struggle with perceiving agency from visual input. While modern deep learning approaches have successfully modeled physical object interactions, scene representations, and object recognition, these models lack an integrated understanding of agency. They may identify people or animals in scenes and label their actions based on visual features, but cannot fundamentally distinguish between an entity acting with intention and one merely following physical dynamics.</p>
+        </div>
+        
+        <div class="chapter-heading">
+            <span class="chapter-title">Method</span>
+        </div>
+        
+        <div class="section">
+            <h2>Background and Problem Statement</h2>
+            <p>Building on the foundations of agent perception from cognitive science and object-centric representation learning from machine learning, we now formalize the problem of unsupervised agent discovery from visual observations.</p>
+            
+            <p>We situate our problem setting as a Partially Observable Multi-Agent Markov Decision Processes (POMDPs), defined as $(S, \{A_i\}_{i=1}^N, T, \{R_i\}_{i=1}^N, \{\mathbf{X}_i\}_{i=1}^N, \gamma)$. Within this formalism, we operate under observational constraints: we access only a sequence of rendered visual observations $\mathbf{X} = \{x_0, x_1, ..., x_T\}$, where each $x_t \in \mathbb{R}^{H \times W \times C}$ represents an image frame containing multiple entities. The agents' actions, rewards, and individual observations remain unobserved—all information must be inferred from the pixel-level visual data.</p>
+            
+            <p>Object-centric representation learning, particularly slot attention mechanisms, provides our computational foundation for decomposing these complex scenes. These approaches factor visual observations into a set of slot representations $\{\tilde{s}_t^1, \tilde{s}_t^2, ..., \tilde{s}_t^K\}$, where each $\tilde{s}_t^k$ can be assumed to encode some structural entity. When extended to video sequences as in SAVi, these models can be optimized using maximum likelihood to predict the next frame:</p>
+            
+            <div class="equation large-equation">
+                <p>
+                    \[
+                    \max_\theta \log p(x_{t+1} | \{\tilde{s}_t^1, \tilde{s}_t^2, ..., \tilde{s}_t^K\}) \approx -\|x_{t+1} - \text{Decoder}(f_{\text{dyn}}(\{\tilde{s}_t^1, \tilde{s}_t^2, ..., \tilde{s}_t^K\}))\|^2
+                    \]
+                </p>
+            </div>
+            
+            <p>This approximation maps the probabilistic objective to a deterministic reconstruction loss, where the negative squared error term corresponds to the log-likelihood under a Gaussian observation model with fixed variance. While effective for general scene decomposition, SAVi treats all entities uniformly. We introduce a variational inference perspective that explicitly models actions as latent variables, creating an inductive bias toward identifying entities whose transitions reflect agency rather than merely physical/environmental dynamics.</p>
+        </div>
+        
+        <div class="section">
+            <h2>Structured Variational Approach to Agent Discovery</h2>
+            <p>Our approach formalizes agent discovery as a structured probabilistic inference problem with latent variables. Unlike standard object-centric models that directly predict state transitions, we model these transitions as consequences of agent decisions—actions sampled from internal policies.</p>
+            
+            <p>We make the following assumptions about our problem: First, agents follow coherent policies that can be modeled as conditional distributions $p(a_i|\tilde{s}_i)$ over actions given states. Second, slot attention mechanisms provide sufficiently structured representations for entity-centric modeling. Third, observed transitions between states are generated by unobservable actions that must be inferred from dynamics. Fourth, these dynamics arise from agents executing actions according to their policies, treating observed data as samples from a process where agent decisions drive environmental dynamics.</p>
+            
+            <p>In our slot-based representation framework, the state of slot $i$ at time $t$ is denoted as $\tilde{s}_t^i$. We explicitly model the transition probability $p(\tilde{s}_{t+1}^i | \tilde{s}_t^1, \tilde{s}_t^2, ..., \tilde{s}_t^K)$ while accounting for a latent action variable $a_i$ that potentially drives this transition. The true transition probability involves marginalizing over all possible actions:</p>
+            
+            <div class="equation">
+                <p>
+                    \[
+                    p(\tilde{s}_{t+1}^i | \tilde{\mathbf{s}}_t) = \int p(\tilde{s}_{t+1}^i, a_i | \tilde{\mathbf{s}}_t) \, da_i
+                    \]
+                </p>
+            </div>
+            
+            <p>where $\tilde{\mathbf{s}}_t = \{\tilde{s}_t^1, \tilde{s}_t^2, ..., \tilde{s}_t^K\}$ represents the complete set of slots at time $t$. This marginalization becomes computationally intractable, especially since we do not have direct access to the joint distribution $p(\tilde{s}_{t+1}^i, a_i | \tilde{\mathbf{s}}_t)$. By applying Bayes' rule, we can decompose this joint probability into more familiar quantities, and then employ variational inference techniques to approximate the marginalization efficiently.</p>
+        </div>
+        
+        <div class="section">
+            <h2>Derivation of the Variational Agent Discovery Objective</h2>
+            <p>To formalize our approach mathematically, we begin with the log marginal likelihood for a single slot transition and derive a tractable evidence lower bound (ELBO). We introduce a variational posterior $q(a_i | \tilde{s}_t^i, \tilde{s}_{t+1}^i)$ to approximate the true posterior distribution over actions—an inverse model that infers the actions most likely to have generated observed transitions.</p>
+            
+            <p>Starting with the log marginal likelihood:</p>
+            
+            <div class="equation">
+                <p>
+                    \[
+                    \log p(\tilde{s}_{t+1}^i | \tilde{\mathbf{s}}_t) = \log \int p(\tilde{s}_{t+1}^i, a_i | \tilde{\mathbf{s}}_t) \, da_i
+                    \]
+                </p>
+            </div>
+            
+            <p>We apply the standard variational inference trick:</p>
+            
+            <div class="equation">
+                <p>
+                    \[
+                    \log p(\tilde{s}_{t+1}^i | \tilde{\mathbf{s}}_t) = \log \int q(a_i | \tilde{s}_t^i, \tilde{s}_{t+1}^i) \frac{p(\tilde{s}_{t+1}^i, a_i | \tilde{\mathbf{s}}_t)}{q(a_i | \tilde{s}_t^i, \tilde{s}_{t+1}^i)} \, da_i
+                    \]
+                </p>
+            </div>
+            
+            <p>Applying Jensen's inequality and expanding the joint probability using the chain rule, assuming that an agent's action depends primarily on its own state:</p>
+            
+            <div class="equation">
+                <p>
+                    \[
+                    p(\tilde{s}_{t+1}^i, a_i | \tilde{\mathbf{s}}_t) = p(\tilde{s}_{t+1}^i | a_i, \tilde{\mathbf{s}}_t) p(a_i | \tilde{s}_t^i)
+                    \]
+                </p>
+            </div>
+            
+            <p>We derive the ELBO for each slot:</p>
+            
+            <div class="equation large-equation">
+                <p>
+                    \[
+                    \mathcal{L}_i(\tilde{\mathbf{s}}_t, \tilde{s}_{t+1}^i; \theta, \phi) = \mathbb{E}_{q_\phi(a_i | \tilde{s}_t^i, \tilde{s}_{t+1}^i)} \left[ \log p_\theta(\tilde{s}_{t+1}^i | a_i, \tilde{\mathbf{s}}_t) \right] - D_{KL}(q_\phi(a_i | \tilde{s}_t^i, \tilde{s}_{t+1}^i) || p_\theta(a_i | \tilde{s}_t^i))
+                    \]
+                </p>
+            </div>
+            
+            <div class="result-card">
+                <div class="result-header">Variational Objective Components</div>
+                <div class="result-body">
+                    <p>This ELBO decomposes into the following conceptual components:</p>
+                    
+                    <table>
+                        <tr>
+                            <th>Component</th>
+                            <th>Function</th>
+                        </tr>
+                        <tr>
+                            <td>$p_\theta(\tilde{s}_{t+1}^i | a_i, \tilde{\mathbf{s}}_t)$</td>
+                            <td><strong>Forward dynamics model</strong> predicts the next state given current state's slots and inferred action. It forms the core of our predictive model.</td>
+                        </tr>
+                        <tr>
+                            <td>$q_\phi(a_i | \tilde{s}_t^i, \tilde{s}_{t+1}^i)$</td>
+                            <td><strong>Inverse action model</strong> infers the action that most likely caused the observed transition between $\tilde{s}_t^i$ and $\tilde{s}_{t+1}^i$.</td>
+                        </tr>
+                        <tr>
+                            <td>$p_\theta(a_i | \tilde{s}_t^i)$</td>
+                            <td><strong>Agent policy</strong> represents a conditional distribution over latent action variables given the current entity slot $\tilde{s}_t^i$.</td>
+                        </tr>
+                    </table>
+                    
+                    <p class="mt-4"><strong>Loss terms:</strong></p>
+                    
+                    <table>
+                        <tr>
+                            <td>$\mathbb{E}_{q_\phi(a_i | \tilde{s}_t^i, \tilde{s}_{t+1}^i)} \left[ \log p_\theta(\tilde{s}_{t+1}^i | a_i, \tilde{\mathbf{s}}_t) \right]$</td>
+                            <td><strong>Reconstruction term</strong> encourages accurate prediction of the next state given the inferred action.</td>
+                        </tr>
+                        <tr>
+                            <td>$D_{KL}(q_\phi(a_i | \tilde{s}_t^i, \tilde{s}_{t+1}^i) || p_\theta(a_i | \tilde{s}_t^i))$</td>
+                            <td><strong>Policy regularization</strong> keeps inferred actions close to the agent's learned policy.</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="result-footer">
+                    These components create a computational pressure that drives the emergence of agent-specific representations. Entities whose transitions exhibit agency will develop structured policies.
+                </div>
+            </div>
+            
+            <p>To apply this objective to scenes with multiple entities, we sum the ELBO across all slots and combine it with a reconstruction loss to form our full Variational Agent Discovery objective $\mathcal{L}_{\text{VAD}}$:</p>
+            
+            <div class="equation">
+                <p>
+                    \[
+                    \mathcal{L}_{\text{VAD}} = \lambda_{\text{recon}} \mathcal{L}_{\text{recon}} + \lambda_{\text{ELBO}} \sum_{i \in \text{slots}} \mathcal{L}_i
+                    \]
+                </p>
+            </div>
+            
+            <p>where $\mathcal{L}_{\text{recon}}$ is a reconstruction loss that encourages accurate prediction of future frames, and $\lambda_{\text{recon}}$ and $\lambda_{\text{ELBO}}$ are hyperparameters that balance the importance of reconstruction versus structured latent action modeling.</p>
+            
+            <div class="image-container">
+                <img src="assets/l_vad_conceptual_figure.png" alt="Conceptual illustration of the Variational Agent Discovery objective">
+                <div class="caption">Figure 2: Conceptual illustration of the Variational Agent Discovery ($\mathcal{L}_{\text{VAD}}$) objective. Top left: Visual observation sequence showing frames with two agents (blue and navy) and a static obstacle (black). Top right: Slot-based entity representations in embedding space. Bottom row: The three key components of our VAD framework: (1) An inverse action model, (2) A forward dynamics model, and (3) An agent policy prior. Bottom right: The complete $\mathcal{L}_{\text{VAD}}$ objective.</div>
+            </div>
+            
+            <p>This $\mathcal{L}_{\text{VAD}}$ objective serves as the foundation for our Variational Agent Discovery (VAD) model and can also be used as an auxiliary loss to improve sample efficiency in reinforcement learning.</p>
+        </div>
+        
+        <div class="chapter-heading">
+            <span class="chapter-title">Results</span>
+        </div>
+        
+        <div class="section">
+            <h2>Agent-centric Representations and Generalization</h2>
+            <p>Our VAD model significantly outperforms baseline object-centric approaches across multiple environments. The model not only achieves higher accuracy in predicting agent actions and goals but also shows remarkable generalization capabilities when presented with novel agents, goals, and environmental configurations.</p>
+            
+            <h3>Mirror Neuron-Like Representations</h3>
+            <p>A fascinating emergent property of our model is the development of mirror-like neural representations within the learned slot vectors. For different directional actions (Left, Right, Up, Down, Stay), we identified specific features that show strong correlations across different agent slots. This behavior parallels biological mirror neurons, which activate both when an animal performs an action and when it observes another agent performing the same action.</p>
+            
+            <div class="image-container">
+                <img src="assets/mirror_analysis_Down.png" alt="Mirror Neuron Representations">
+                <div class="caption">Figure 3: Neural features exhibiting mirror-like activation patterns when different agents perform the same actions.</div>
+            </div>
+            
+            <h3>Teleological Reasoning</h3>
+            <p>To evaluate our VAD model's capacity to capture agent intentionality, we designed an experiment inspired by Gergely & Csibra's work on teleological reasoning in infants. During training, the model only observed scenarios where an agent jumped over an obstacle to reach a goal. For the test condition, we removed the obstacle and observed the model's predictions without additional training.</p>
+            
+            <p>Remarkably, our model correctly predicted that the agent would take a direct, efficient path to the goal when the obstacle was removed, despite never having observed this scenario during training. This behavior mirrors the expectations documented in 12-month-old infants, who show increased looking times when agents maintain unnecessary jumping trajectories after obstacles are removed.</p>
+            
+            <div class="image-container">
+                <img src="assets/teleological_reasoning.gif" alt="Teleological Reasoning">
+                <div class="caption">Figure 4: VAD model predictions of efficient paths when obstacles are removed, demonstrating teleological reasoning capabilities.</div>
+            </div>
+            
+            <h3>Improved Multi-Agent Reinforcement Learning</h3>
+            <p>When incorporated as an auxiliary objective in reinforcement learning, our $\mathcal{L}_{\text{VAD}}$ loss improves sample efficiency and final performance in multi-agent tasks. The VAD-augmented model achieves higher rewards earlier in training and maintains this advantage throughout, demonstrating the practical utility of our approach for multi-agent systems.</p>
+            
+            <div class="image-container">
+                <img src="assets/mpe_reward_animation.gif" alt="MARL Performance Improvement">
+                <div class="caption">Figure 5: Improved sample efficiency with $\mathcal{L}_{\text{VAD}}$ auxiliary loss in multi-agent reinforcement learning.</div>
+            </div>
+        </div>
+        
+        <div class="chapter-heading">
+            <span class="chapter-title">Conclusion</span>
+        </div>
+        
+        <div class="section">
+            <h2>Summary and Future Directions</h2>
+            <p>Our work introduces a variational framework for unsupervised agent discovery that operates directly on visual observations. The VAD model successfully learns agent-centric representations that enable accurate prediction of agent actions and goals, generalize to novel scenarios, and exhibit properties analogous to human cognitive mechanisms for agency perception.</p>
+            
+            <p>The discovery of mirror-like neural patterns and teleological reasoning capabilities in our model suggests deeper connections between our computational approach and cognitive mechanisms in biological systems. These findings not only advance our understanding of agent perception but also provide practical benefits for multi-agent reinforcement learning systems.</p>
+            
+            <p>Future directions include extending the model to more complex environments with hierarchical action structures, exploring the development of theory of mind capabilities within the same framework, and investigating how these agent-centric representations might integrate with other aspects of visual cognition such as scene understanding and physical reasoning.</p>
+        </div>
+        
+        <div class="chapter-heading">
+            <span class="chapter-title">Resources</span>
+        </div>
+        
+        <div class="section">
+            <h2>References and Materials</h2>
+            <p>For more details about this research, please refer to our paper and code repository. The complete thesis contains additional experiments, mathematical derivations, and in-depth analysis of the results presented here.</p>
+            
+            <div class="link-container">
+                <a href="https://arxiv.org/abs/2410.22695" target="_blank" class="link-pill">
+                    <i class="ai ai-arxiv" aria-hidden="true"></i> Paper
+                </a>
+                <a href="#" target="_blank" class="link-pill">
+                    <i class="fas fa-file-pdf" aria-hidden="true"></i> Full Thesis PDF
+                </a>
+                <a href="https://github.com/Aneeshers/PermutationInvariantLearning" target="_blank" class="link-pill">
+                    <i class="fab fa-github" aria-hidden="true"></i> Code
+                </a>
+            </div>
+            
+            <div class="code-container">
+                <h3>Citation</h3>
+                <pre id="citation-text">
+Muppidi, A. (2023). Learning to See Agents with Deep Variational Inference. 
+Senior Thesis, Harvard University, Cambridge, MA.
+                </pre>
+                <button id="copy-citation" class="link-pill" style="margin-top: 10px;">
+                    <i class="fas fa-copy"></i> Copy Citation
+                </button>
+            </div>
+        </div>
     </div>
-
-    <h3><strong>Proposed Solutions</strong></h3>
-    <div class="highlight-blue">
-        <ol>
-            <li><strong>Efficient State Caching:</strong> We can cache value estimates at strategic intervals during exploration, guided by state visitation frequency or curiosity-driven mechanisms <a href="https://arxiv.org/abs/2302.06692" class="reference">[14]</a>, <a href="http://arxiv.org/abs/1705.05363" class="reference">[15]</a>. This ensures that cached states are representative of the agent's experience. Additionally, we can draw on methods for guided state selection from the literature on offline RL <a href="https://arxiv.org/abs/2111.14629" class="reference">[16]</a> to optimize caching strategies.</li>
-            
-            <li><strong>Generalizing to Uncached States:</strong> To assign values to uncached states, we can develop similarity-based value transfer functions. Specifically, the value of an uncached state is determined based on its similarity to cached states. A naive approach might involve computing similarity between states using pixel distances or CLIP embeddings. However, pixel-similar states can have drastically different values (e.g., in Pong, the paddle's position can mean the difference between scoring and missing).
-            <p>To address this, we adapt techniques like Generalized Similarity Functions (GSFs) <a href="https://arxiv.org/abs/2111.14629" class="reference">[16]</a> or Object-Centric Generalized Value Functions (GVFs) <a href="https://arxiv.org/abs/2304.13892" class="reference">[17]</a>, which compute similarities grounded in expected future trajectories or object-centric features.</p>
-            </li>
-            
-            <li><strong>Textual State Representation:</strong> Crafter's image-based observations pose a unique challenge for LLM integration, which thrives on text-based representations <a href="https://arxiv.org/abs/2304.02868" class="reference">[18]</a>. Converting image states into text using methods like CLIPCaption <a href="https://arxiv.org/abs/2111.09734" class="reference">[19]</a> or GIT <a href="https://arxiv.org/abs/2205.14100" class="reference">[20]</a> can help exploit the LLM's semantic biases. For instance, an image of a tree could be captioned as "a tree with wood resources," providing richer context for value estimation than raw pixel data.</li>
-            
-            <li><strong>Goal-Conditioned Value Approximation:</strong> To address precise value estimates, we build on the findings of <a href="https://arxiv.org/abs/2411.04549" class="reference">[21]</a>, who demonstrate that LLMs excel at in-context value prediction when goals are described in rich detail and value examples are provided in-context.</li>
-        </ol>
-    </div>
-
-    <h3><strong>Incorporating Cached Value Estimates</strong></h3>
-    <div class="highlight-blue">
-      <p>While directly initializing a Q-network with value estimates from LLMs or cached states may not be feasible, we can incorporate these estimates into the training process through TD updates. Specifically, during the initial stages of training, we can compute the TD error in a DQN by replacing the target Q-network's estimates with the cached value estimates for N steps. This guides the Q-network toward a more informed initialization. After this warm up period, we switch back to using the target Q-network for TD error computation, allowing the model to refine its values based on learned dynamics.</p>
-    </div>
-
-    <h3><strong>Analysis</strong></h3>
-    <div class="highlight-rose">
-      <p><strong>Impact on Policy Convergence:</strong> We will evaluate whether LLM Q value initialization and similarity-based caching improve convergence speed in deep Q-learning methods, including DQN and Double DQN, on Crafter and other high-dimensional RL games.</p>
-
-        <p><strong>Value Predictions:</strong> We will analyze LLM-based value predictions: are predictions more accurate near goal states or initial states? Are overall predictions optimistic or pessimistic? How consistent are value predictions across structurally similar states?</p>
-    </div>
-
-<div class="references">
-    <h2>References</h2>
-    <p>[1] Muppidi, A., Zhang, Z., & Yang, H. (2024). Fast TRAC: A Parameter-Free Optimizer for Lifelong Reinforcement Learning.</p>
-    <p>[2] Vidyasagar, M. (2023). A Tutorial Introduction to Reinforcement Learning.</p>
-    <p>[3] Sutton, R. S., & Barto, A. G. (1998). Reinforcement Learning: An Introduction. The MIT Press.</p>
-    <p>[4] Wang, G., et al. (2023). Voyager: An Open-Ended Embodied Agent with Large Language Models.</p>
-    <p>[5] Szot, A., et al. (2024). Large Language Models as Generalizable Policies for Embodied Tasks.</p>
-    <p>[6] Brooks, E., Walls, L., Lewis, R. L., & Singh, S. (2023). Large Language Models can Implement Policy Iteration.</p>
-    <p>[7] Kim, M. J., et al. (2024). OpenVLA: An Open-Source Vision-Language-Action Model.</p>
-    <p>[8] Rocamonde, J., Montesinos, V., Nava, E., Perez, E., & Lindner, D. (2024). Vision-Language Models are Zero-Shot Reward Models for Reinforcement Learning.</p>
-    <p>[9] Kwon, M., Xie, S. M., Bullard, K., & Sadigh, D. (2023). Reward Design with Language Models.</p>
-    <p>[10] Yu, W., et al. (2023). Language to Rewards for Robotic Skill Synthesis.</p>
-    <p>[11] Ma, Y. J., et al. (2024). Eureka: Human-Level Reward Design via Coding Large Language Models.</p>
-    <p>[12] Hafner, D. (2022). Benchmarking the Spectrum of Agent Capabilities.</p>
-    <p>[13] Zhang, Y., et al. (2024). How Far Are We from Intelligent Visual Deductive Reasoning?</p>
-    <p>[14] Du, Y., et al. (2023). Guiding Pretraining in Reinforcement Learning with Large Language Models.</p>
-    <p>[15] Pathak, D., Agrawal, P., Efros, A. A., & Darrell, T. (2017). Curiosity-driven Exploration by Self-supervised Prediction.</p>
-    <p>[16] Mazoure, B., Kostrikov, I., Nachum, O., & Tompson, J. (2021). Improving Zero-shot Generalization in Offline Reinforcement Learning using Generalized Similarity Functions.</p>
-    <p>[17] Nath, S., Subbaraj, G. R., Khetarpal, K., & Kahou, S. E. (2023). Discovering Object-Centric Generalized Value Functions from Pixels.</p>
-    <p>[18] Tsai, C. F., Zhou, X., Liu, S. S., Li, J., Yu, M., & Mei, H. (2023). Can Large Language Models Play Text Games Well? Current State-of-the-Art and Open Questions.</p>
-    <p>[19] Mokady, R., Hertz, A., & Bermano, A. H. (2021). ClipCap: CLIP Prefix for Image Captioning.</p>
-    <p>[20] Wang, J., et al. (2022). GIT: A Generative Image-to-text Transformer for Vision and Language.</p>
-    <p>[21] Ma, Y. J., et al. (2024). Vision Language Models are In-Context Value Learners.</p>
-</div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

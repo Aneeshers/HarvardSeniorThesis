@@ -1,0 +1,550 @@
+/* Harvard Crimson Theme with White Background */
+:root {
+    --harvard-crimson: #A51C30;
+    --harvard-crimson-dark: #8A1829;
+    --harvard-crimson-light: #C85A6A;
+    --paper-color: #FFFFFF;
+    --paper-shadow: #E8E8E8;
+    --text-color: #000000;
+    --header-color: #000000;
+    --max-width: 900px;
+    --chapter-border: 3px double var(--harvard-crimson);
+}
+
+/* Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Computer Modern Font Integration */
+@font-face {
+    font-family: 'Computer Modern Serif';
+    src: url('https://cdn.jsdelivr.net/npm/computer-modern@0.1.2/Serif/cmunrm.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Computer Modern Serif';
+    src: url('https://cdn.jsdelivr.net/npm/computer-modern@0.1.2/Serif/cmunbx.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Computer Modern Serif';
+    src: url('https://cdn.jsdelivr.net/npm/computer-modern@0.1.2/Serif/cmunti.woff') format('woff');
+    font-weight: normal;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'Computer Modern Sans';
+    src: url('https://cdn.jsdelivr.net/npm/computer-modern@0.1.2/Sans/cmunss.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Computer Modern Sans';
+    src: url('https://cdn.jsdelivr.net/npm/computer-modern@0.1.2/Sans/cmunsx.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Computer Modern Typewriter';
+    src: url('https://cdn.jsdelivr.net/npm/computer-modern@0.1.2/Typewriter/cmuntt.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+body {
+    font-family: 'Computer Modern Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--text-color);
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 20px;
+    background-color: var(--paper-color);
+    border-left: 1px solid var(--paper-shadow);
+    border-right: 1px solid var(--paper-shadow);
+    box-shadow: 0 0 40px rgba(0,0,0,0.05);
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+    font-family: 'Computer Modern Sans', 'Arial', sans-serif;
+    font-weight: 700;
+    color: var(--harvard-crimson);
+    margin: 2em 0 0.7em 0;
+    letter-spacing: -0.01em;
+}
+
+h1 {
+    font-size: 2.5em;
+    text-align: center;
+    border-bottom: var(--chapter-border);
+    padding-bottom: 0.3em;
+    margin-bottom: 0.8em;
+    color: var(--harvard-crimson);
+}
+
+h2 {
+    font-size: 1.8em;
+    position: relative;
+    padding-bottom: 0.3em;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100px;
+    height: 3px;
+    background-color: var(--harvard-crimson);
+}
+
+h3 {
+    font-size: 1.4em;
+    color: var(--text-color);
+}
+
+p {
+    margin-bottom: 1.5em;
+    text-align: justify;
+    hyphens: auto;
+}
+
+a {
+    color: var(--harvard-crimson);
+    text-decoration: none;
+    transition: color 0.3s;
+    border-bottom: 1px dotted var(--harvard-crimson-light);
+}
+
+a:hover {
+    color: var(--harvard-crimson-dark);
+    border-bottom: 1px solid var(--harvard-crimson);
+}
+
+/* Layout Components */
+.container {
+    width: 100%;
+    max-width: var(--max-width);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 3em;
+    position: relative;
+    padding: 1em 0;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 15%;
+    right: 15%;
+    height: 2px;
+    background-color: var(--harvard-crimson);
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 15%;
+    right: 15%;
+    height: 2px;
+    background-color: var(--harvard-crimson);
+}
+
+.subtitle {
+    font-family: 'Computer Modern Serif', Georgia, serif;
+    font-size: 1.5em;
+    margin-bottom: 1em;
+    font-style: italic;
+    color: var(--text-color);
+}
+
+.authors {
+    margin: 1.5em 0;
+    font-family: 'Computer Modern Sans', 'Arial', sans-serif;
+}
+
+.author {
+    font-size: 1.2em;
+    margin: 0 10px;
+}
+
+.advised-by {
+    font-family: 'Computer Modern Serif', Georgia, serif;
+    font-style: italic;
+    margin: 0.5em 0;
+    font-size: 1.1em;
+}
+
+.affiliation {
+    font-size: 0.9em;
+    margin-top: 0.8em;
+    font-family: 'Computer Modern Sans', 'Arial', sans-serif;
+    color: var(--text-color);
+}
+
+/* Navigation & Links */
+.link-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 2em 0;
+}
+
+.link-pill {
+    background-color: var(--harvard-crimson);
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-family: 'Computer Modern Sans', 'Arial', sans-serif;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    transition: background-color 0.3s;
+    border: none;
+}
+
+.link-pill:hover {
+    background-color: var(--harvard-crimson-dark);
+    color: white;
+    border: none;
+}
+
+.link-pill i {
+    margin-right: 8px;
+    font-size: 1.2em;
+}
+
+/* Content Sections */
+.section {
+    margin: 3em 0;
+    padding-bottom: 2em;
+    position: relative;
+}
+
+.section::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 25%;
+    right: 25%;
+    height: 1px;
+    background-color: var(--paper-shadow);
+}
+
+.chapter-number {
+    font-family: 'Computer Modern Serif', Georgia, serif;
+    font-size: 1.5em;
+    color: var(--harvard-crimson);
+    display: block;
+    margin-bottom: -0.5em;
+}
+
+.abstract {
+    font-family: 'Computer Modern Serif', Georgia, serif;
+    padding: 25px 40px;
+    margin: 2em 0;
+    position: relative;
+    line-height: 1.7;
+    font-size: 1.05em;
+    background-color: rgba(165, 28, 48, 0.03);
+    border-left: 4px solid var(--harvard-crimson);
+}
+
+.abstract em {
+    color: var(--harvard-crimson);
+}
+
+/* Flexible Layouts */
+.flex-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin: 2em 0;
+}
+
+.flex-item {
+    flex: 1;
+}
+
+/* Media Elements */
+.image-container {
+    text-align: center;
+    margin: 2.5em 0;
+}
+
+.image-container img {
+    max-width: 100%;
+    border: 1px solid var(--paper-shadow);
+    padding: 5px;
+    background-color: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.gif-container {
+    position: relative;
+    text-align: center;
+    margin: 2.5em 0;
+    overflow: hidden;
+}
+
+.gif-container img {
+    max-width: 100%;
+    border: 1px solid var(--paper-shadow);
+    padding: 5px;
+    background-color: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.caption {
+    margin-top: 1em;
+    font-style: italic;
+    font-size: 0.95em;
+    text-align: center;
+    color: var(--text-color);
+}
+
+/* Math & Code Elements */
+.equation {
+    padding: 20px;
+    overflow-x: auto;
+    margin: 2em 0;
+    text-align: center;
+}
+
+.large-equation .MathJax {
+    font-size: 1.3em;
+}
+
+.code-container {
+    background-color: #f8f8f8;
+    padding: 20px;
+    border-left: 4px solid var(--harvard-crimson);
+    margin: 1.5em 0;
+    overflow-x: auto;
+    font-family: 'Computer Modern Typewriter', monospace;
+    font-size: 0.9em;
+    line-height: 1.5;
+}
+
+code {
+    font-family: 'Computer Modern Typewriter', monospace;
+    font-size: 0.9em;
+}
+
+/* Notification Elements */
+.warning-banner {
+    background-color: #FFF9E8;
+    border-left: 4px solid #F0CB62;
+    color: #826529;
+    padding: 15px;
+    margin: 1.5em 0;
+    font-family: 'Computer Modern Sans', 'Arial', sans-serif;
+    font-size: 0.95em;
+}
+
+/* Results & Data Visualization */
+.result-card {
+    background-color: white;
+    border-radius: 0;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    margin: 2em 0;
+    border-top: 3px solid var(--harvard-crimson);
+}
+
+.result-header {
+    background-color: var(--harvard-crimson);
+    color: white;
+    padding: 1em 1.5em;
+    font-family: 'Computer Modern Sans', 'Arial', sans-serif;
+    font-weight: bold;
+}
+
+.result-body {
+    padding: 1.5em;
+}
+
+.result-footer {
+    background-color: #f8f8f8;
+    padding: 1em;
+    font-size: 0.9em;
+    border-top: 1px solid var(--paper-shadow);
+}
+
+.highlight {
+    color: var(--harvard-crimson);
+    font-weight: 600;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2em 0;
+    font-family: 'Computer Modern Sans', 'Arial', sans-serif;
+    font-size: 0.95em;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--paper-shadow);
+}
+
+th {
+    background-color: #f8f8f8;
+    color: var(--harvard-crimson);
+    font-weight: 600;
+    border-bottom: 2px solid var(--harvard-crimson-light);
+}
+
+tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+/* Special chapter styling */
+.chapter-heading {
+    display: flex;
+    align-items: center;
+    margin: 3em 0 2em 0;
+}
+
+.chapter-heading::before,
+.chapter-heading::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background-color: var(--harvard-crimson);
+    margin: 0 15px;
+}
+
+.chapter-title {
+    font-family: 'Computer Modern Serif', Georgia, serif;
+    font-size: 1.8em;
+    color: var(--harvard-crimson);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    padding: 0 20px;
+}
+
+/* Drop caps for section beginnings */
+.section p:first-of-type::first-letter {
+    font-size: 3.5em;
+    float: left;
+    font-family: 'Computer Modern Serif', Georgia, serif;
+    line-height: 0.8;
+    margin-right: 0.15em;
+    color: var(--harvard-crimson);
+}
+
+/* Additional utility classes */
+.mt-4 {
+    margin-top: 2em;
+}
+
+.mb-4 {
+    margin-bottom: 2em;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+        font-size: 16px;
+    }
+    
+    .flex-container {
+        flex-direction: column;
+    }
+    
+    .link-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    h1 {
+        font-size: 2em;
+    }
+    
+    h2 {
+        font-size: 1.5em;
+    }
+    
+    .chapter-title {
+        font-size: 1.4em;
+    }
+    
+    .section p:first-of-type::first-letter {
+        font-size: 2.8em;
+    }
+}
+
+/* Print Styles */
+@media print {
+    body {
+        font-size: 12pt;
+        background-color: white;
+        color: black;
+    }
+    
+    h1, h2, h3, h4 {
+        color: black;
+    }
+    
+    .link-container, 
+    .warning-banner {
+        display: none;
+    }
+    
+    .section::after,
+    .header::before,
+    .header::after {
+        display: none;
+    }
+    
+    a {
+        color: black;
+        text-decoration: none;
+        border-bottom: none;
+    }
+    
+    .section p:first-of-type::first-letter {
+        color: black;
+    }
+    
+    .result-card {
+        break-inside: avoid;
+    }
+    
+    .equation {
+        break-inside: avoid;
+    }
+    
+    .image-container {
+        break-inside: avoid;
+    }
+}
